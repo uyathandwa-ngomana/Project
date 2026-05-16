@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MediClinic — Patient Profile & Symptoms</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">⚕</span>
+    <h1>MediClinic</h1>
+    <span class="tag">Patient Profile & Symptoms</span>
+  </div>
+  <button id="newPatientBtn" class="btn btn-primary">+ New Patient</button>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <h2>Patients</h2>
+    <input id="search" type="text" placeholder="Search…" />
+    <ul id="patientList" class="patient-list"></ul>
+  </aside>
+
+  <section class="content">
+    <div id="emptyState" class="empty">
+      <p>Select a patient or create a new one to begin.</p>
+    </div>
+
+    <div id="patientView" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="pName">—</h2>
+          <div class="actions">
+            <button id="editBtn" class="btn">Edit</button>
+            <button id="syncBtn" class="btn btn-accent">Sync External Records</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div><label>DOB</label><div id="pDob">—</div></div>
+          <div><label>Gender</label><div id="pGender">—</div></div>
+          <div><label>Phone</label><div id="pPhone">—</div></div>
+          <div><label>Email</label><div id="pEmail">—</div></div>
+          <div class="span-2"><label>Address</label><div id="pAddress">—</div></div>
+          <div class="span-2"><label>⚠ Allergies</label><div id="pAllergies" class="allergies">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Report Symptoms</h3>
+        <textarea id="symptomText" rows="3" placeholder="Describe symptoms (e.g. fever, cough, headache)…"></textarea>
+        <button id="analyzeBtn" class="btn btn-primary">Run AI Analysis</button>
+      </div>
+
+      <div class="card">
+        <h3>AI Analyses (Doctor Review)</h3>
+        <ul id="analysisList" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Medical History</h3>
+        <ul id="historyList" class="list"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Patient form modal -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle">New Patient</h3>
+    <form id="patientForm" class="form">
+      <input name="fullName" placeholder="Full name" required />
+      <div class="row">
+        <input name="dob" type="date" />
+        <select name="gender">
+          <option value="">Gender</option>
+          <option>Female</option><option>Male</option><option>Other</option>
+        </select>
+      </div>
+      <input name="phone" placeholder="Phone" />
+      <input name="email" type="email" placeholder="Email" />
+      <input name="address" placeholder="Address" />
+      <textarea name="allergies" rows="2" placeholder="Allergies (comma-separated)"></textarea>
+      <div class="row right">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

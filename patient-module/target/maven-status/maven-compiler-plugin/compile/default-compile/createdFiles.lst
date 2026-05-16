@@ -1,0 +1,2 @@
+com\mediclinic\patient\entity\AiAnalysis.class
+com\mediclinic\patient\repository\AiAnalysisRepository.class
